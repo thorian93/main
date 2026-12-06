@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 dependencies = [
     "antsibull-changelog==0.38.0",
     "antsibull-docs==2.29.2",
-    "ansible-lint==26.11.0",
+    "ansible-lint==26.11.1",
     "jinja2==3.1.6",
     "molecule==26.9.0",
     "molecule-plugins[podman]==26.11.0",
