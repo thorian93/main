@@ -1,4 +1,9 @@
 ---
+- name: "Update APT Cache."
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 300
+
 - name: "Configure shopt Preferences."
   ansible.builtin.lineinfile:
     dest: /etc/bash.bashrc
