@@ -38,6 +38,10 @@ sed -i "s/version: ${source_version}/version: ${target_version}/g" "${collection
 sed -i "s/version = \"${source_version}\"/version = \"${target_version}\"/g" "${collection_dir}/pyproject.toml" && echo "Updated Collection version in pyproject.toml from ${source_version} to ${target_version}."
 echo
 
+echo "## Regenerate uv.lock prior to release"
+uv sync
+echo
+
 echo "# Test findings:"
 if [[ $(find "${collection_dir}/changelogs/fragments" | wc -l) -lt 1 ]] ; then echo "Make sure to provide all relevant changelogs!" ; fi
 grep -R release_summary "${collection_dir}/changelogs/fragments/" > /dev/null || echo "Please provide a 'release_summary' in the changelogs!"
